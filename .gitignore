@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Workflow run outputs & large scientific artifacts
+projects/
+*.gbw
+*.engrad
+*.hess
+*.chk
+*.fchk
+*.rwf
+*.out
+*.log
+*.traj
+*.cube
+*.vasp
+*.extxyz
+*.xyz
+*.model
+*.molden.input
+*.wfx
+*.tmp
+dist/
+.DS_Store
+Thumbs.db
