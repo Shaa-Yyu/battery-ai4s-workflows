@@ -282,6 +282,19 @@ def main() -> int:
         encoding="utf-8-sig",
     )
 
+    train_sh = dirs["mlip"] / f"run_{args.name}_finetune.sh"
+    sh_body = (
+        "#!/usr/bin/env bash\n"
+        "set -euo pipefail\n"
+        f'cd "{dirs["mlip"]}"\n'
+        + f'"{train_cmd[0]}" \\\n  '
+        + " \\\n  ".join(f'"{a}"' for a in train_cmd[1:])
+        + "\n"
+    )
+    train_sh.write_bytes(sh_body.encode("utf-8"))
+    if sys.platform != "win32":
+        train_sh.chmod(0o755)
+
     train_ran = False
     parity_csv = None
     if args.run_train and labeled:

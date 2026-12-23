@@ -15,6 +15,8 @@
 
 ---
 
+> **分支说明（`linux` 分支 — Windows 宿主机 + Linux 虚拟机 / WSL2 混合协作版）**：本分支专门面向 **Windows 宿主机 + Linux 虚拟机 / WSL2** 混合环境——在 Linux 中运行 GPU `AI4S-MLIP`（支持 `cuequivariance` 加速）与 Linux 版 `ORCA 7.0`（OpenMPI 4.1.8），计算结果通过共享挂载盘直接交由 Windows 侧的 **VESTA / Origin / Blender** 可视化出图。详见 [docs/WSL2_HYBRID_SETUP.md](./docs/WSL2_HYBRID_SETUP.md)，并可用 `./workflows/check_hybrid_env.sh` 一键自检。*（暂不涉及纯 Linux 服务器 / 超算 SLURM 集群。）*
+
 ## 架构总览
 
 固态锂电池研究同时跨越**分子尺度**（锂盐/聚合物配位、界面分解机理）与**周期性晶体尺度**（无机固态电解质超胞、Li⁺ 扩散通道、电导率与 XRD），常需在 7 套专业软件间反复倒腾格式。本仓库将整套流程固化为 **4 条可复现端到端流水线 + 7 软件体检脚本 + AI Agent 总控 Skill**。

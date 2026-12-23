@@ -15,6 +15,8 @@ English | [简体中文](./README_zh.md)
 
 ---
 
+> **Branch Notice (`linux` — Windows Host + Linux VM / WSL2 Hybrid)**: This branch is tailored for **Windows Host + Linux VM / WSL2** hybrid workstations (compute in Linux with `cuequivariance` + Linux ORCA 7 / OpenMPI 4.1.8, visualize on Windows with VESTA / Origin / Blender). See [docs/WSL2_HYBRID_SETUP.md](./docs/WSL2_HYBRID_SETUP.md) and run `./workflows/check_hybrid_env.sh` to verify your setup. *(Standalone Linux HPC/SLURM clusters are out of scope for this branch.)*
+
 ## Architecture Overview
 
 Modern solid-state battery research spans **two scales** (molecular solvation/decomposition + periodic crystal/ion transport) and **seven specialized tools**. This repository wires them into **4 reproducible, single-command pipelines** plus a **7-tool stack doctor** and an **AI Agent Orchestrator Skill**.

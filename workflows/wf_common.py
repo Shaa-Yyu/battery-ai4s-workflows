@@ -239,6 +239,17 @@ def _orca_env() -> dict[str, str]:
         env["ORCA_DIR"] = tools["orca_dir"]
     if prefix:
         env["PATH"] = sep.join(prefix) + sep + env.get("PATH", "")
+    if sys.platform != "win32":
+        lib_parts = []
+        if tools["orca_dir"]:
+            lib_parts.append(tools["orca_dir"])
+        mpi_dir = os.environ.get("OPENMPI_DIR")
+        if mpi_dir:
+            lib_parts.append(os.path.join(mpi_dir, "lib"))
+            env["PATH"] = os.path.join(mpi_dir, "bin") + ":" + env.get("PATH", "")
+        if lib_parts:
+            cur_ld = env.get("LD_LIBRARY_PATH", "")
+            env["LD_LIBRARY_PATH"] = ":".join(lib_parts) + (f":{cur_ld}" if cur_ld else "")
     return env
 
 
