@@ -15,6 +15,13 @@
 
 ---
 
+> **分支说明**：
+> - **`main`** *（当前分支）*：默认 Windows 原生及通用跨平台工作流主干。
+> - **[`linux`](https://github.com/Shaa-Yyu/battery-ai4s-workflows/tree/linux)**：专为 **Windows 宿主机 + Linux 虚拟机 / WSL2 混合协作环境** 打造的分支——在 Linux 虚拟机/WSL2 内运行 GPU `AI4S-MLIP`（支持 `cuequivariance` 加速）与 Linux 版 `ORCA 7.0`（`OpenMPI 4.1.8`），通过共享盘将结果直接交给 Windows 宿主机上的 **VESTA / Origin / Blender** 可视化出图。内置 `.gitattributes` 换行保护、`LD_LIBRARY_PATH` 自动注入、`run_*_finetune.sh`、一键自检 `workflows/check_hybrid_env.sh` 与配置指南 `docs/WSL2_HYBRID_SETUP.md`*（暂不针对纯 Linux 服务器或超算 SLURM 集群）*。
+>   ```bash
+>   git clone -b linux https://github.com/Shaa-Yyu/battery-ai4s-workflows.git
+>   ```
+
 ## 架构总览
 
 固态锂电池研究同时跨越**分子尺度**（锂盐/聚合物配位、界面分解机理）与**周期性晶体尺度**（无机固态电解质超胞、Li⁺ 扩散通道、电导率与 XRD），常需在 7 套专业软件间反复倒腾格式。本仓库将整套流程固化为 **4 条可复现端到端流水线 + 7 软件体检脚本 + AI Agent 总控 Skill**。

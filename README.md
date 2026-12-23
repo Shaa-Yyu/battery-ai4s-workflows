@@ -15,6 +15,13 @@ English | [简体中文](./README_zh.md)
 
 ---
 
+> **Branches**:
+> - **`main`** *(current)*: Default Windows-native & cross-platform workflow suite.
+> - **[`linux`](https://github.com/Shaa-Yyu/battery-ai4s-workflows/tree/linux)**: Dedicated **Windows Host + Linux VM / WSL2 Hybrid** edition — run GPU `AI4S-MLIP` (with `cuequivariance`) & Linux `ORCA 7.0` (`OpenMPI 4.1.8`) inside WSL2/Linux VM while visualizing deliverables on the Windows host (VESTA / Origin / Blender). Includes `.gitattributes`, `LD_LIBRARY_PATH` auto-injection, `run_*_finetune.sh`, `workflows/check_hybrid_env.sh`, and `docs/WSL2_HYBRID_SETUP.md` *(not intended for standalone Linux HPC/SLURM clusters)*.
+>   ```bash
+>   git clone -b linux https://github.com/Shaa-Yyu/battery-ai4s-workflows.git
+>   ```
+
 ## Architecture Overview
 
 Modern solid-state battery research spans **two scales** (molecular solvation/decomposition + periodic crystal/ion transport) and **seven specialized tools**. This repository wires them into **4 reproducible, single-command pipelines** plus a **7-tool stack doctor** and an **AI Agent Orchestrator Skill**.
